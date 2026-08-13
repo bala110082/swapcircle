@@ -1,0 +1,23 @@
+{
+  "name": "swapcircle",
+  "version": "1.0.0",
+  "description": "SwapCircle — a hyperlocal skill-bartering network built on a graph database (CognoDB / Neo4j Bolt).",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node scripts/seed.js",
+    "seed:reset": "node scripts/seed.js --reset"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "morgan": "^1.10.0",
+    "neo4j-driver": "^5.24.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

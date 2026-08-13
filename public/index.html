@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SwapCircle — the neighborhood skill board</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="db-banner" class="db-banner hidden" role="alert">
+    <strong>Can't reach the database.</strong>
+    <span id="db-banner-detail">Check your .env connection settings and refresh.</span>
+  </div>
+
+  <header class="board-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-pin" aria-hidden="true"></span>
+        <div>
+          <h1>SwapCircle</h1>
+          <p class="tagline">A skill for a skill. No cash, no app fees — just neighbors.</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Sections">
+        <button class="tab active" data-view="board">The Board</button>
+        <button class="tab" data-view="people">Neighbors</button>
+        <button class="tab" data-view="match">Find a Match</button>
+        <button class="tab" data-view="path">Trace an Introduction</button>
+        <button class="tab" data-view="gaps">Neighborhood Gaps</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="corkboard">
+
+    <!-- ============ BOARD VIEW ============ -->
+    <section id="view-board" class="view active">
+      <div class="view-intro">
+        <h2>Pinned on the board</h2>
+        <p>Every skill neighbors are offering or hoping to learn. Bigger corners, more interest. Tap a card to see who's involved.</p>
+        <input id="board-filter" type="search" placeholder="Filter by name or category…" class="board-filter" />
+      </div>
+      <div id="board-grid" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ============ SKILL DETAIL (overlay) ============ -->
+    <div id="skill-detail-overlay" class="overlay hidden">
+      <div class="overlay-panel index-card" id="skill-detail-panel"></div>
+    </div>
+
+    <!-- ============ PEOPLE VIEW ============ -->
+    <section id="view-people" class="view">
+      <div class="view-intro">
+        <h2>Everyone on the board</h2>
+        <p><span id="people-count">—</span> neighbors have introduced themselves so far.</p>
+        <input id="people-filter" type="search" placeholder="Filter by name or neighborhood…" class="board-filter" />
+      </div>
+      <div id="people-grid" class="card-grid"></div>
+    </section>
+
+    <!-- ============ PERSON PROFILE (overlay) ============ -->
+    <div id="person-detail-overlay" class="overlay hidden">
+      <div class="overlay-panel index-card wide" id="person-detail-panel"></div>
+    </div>
+
+    <!-- ============ MATCH VIEW ============ -->
+    <section id="view-match" class="view">
+      <div class="view-intro">
+        <h2>Who can teach me this?</h2>
+        <p>Pick yourself and a skill you want. SwapCircle walks out through the people you trust — and the people <em>they</em> trust — to find someone who can help, ranked by how close and how solid that chain is.</p>
+      </div>
+      <form id="match-form" class="pin-form">
+        <label>
+          I am
+          <select id="match-person" required></select>
+        </label>
+        <label>
+          I want to learn
+          <select id="match-skill" required></select>
+        </label>
+        <button type="submit" class="btn-primary">Find a match</button>
+      </form>
+      <div id="match-results" class="results"></div>
+    </section>
+
+    <!-- ============ PATH VIEW ============ -->
+    <section id="view-path" class="view">
+      <div class="view-intro">
+        <h2>Trace an introduction</h2>
+        <p>Not everyone knows everyone. This traces the shortest chain of trust between two neighbors — who you'd actually need to ask to get introduced.</p>
+      </div>
+      <form id="path-form" class="pin-form">
+        <label>
+          From
+          <select id="path-from" required></select>
+        </label>
+        <label>
+          To
+          <select id="path-to" required></select>
+        </label>
+        <button type="submit" class="btn-primary">Trace path</button>
+      </form>
+      <div id="path-results" class="results"></div>
+    </section>
+
+    <!-- ============ GAPS VIEW ============ -->
+    <section id="view-gaps" class="view">
+      <div class="view-intro">
+        <h2>What's missing nearby</h2>
+        <p>Skills people in a neighborhood want, that nobody in that same neighborhood currently offers — a nudge for who to recruit, or where to hold a workshop.</p>
+      </div>
+      <form id="gaps-form" class="pin-form">
+        <label>
+          Neighborhood
+          <select id="gaps-hood" required></select>
+        </label>
+        <button type="submit" class="btn-primary">Show gaps</button>
+      </form>
+      <div id="gaps-results" class="results"></div>
+    </section>
+
+  </main>
+
+  <footer class="board-footer">
+    <p>SwapCircle — a take-home demo built on a graph database. Data is fictional.</p>
+  </footer>
+
+  <template id="tpl-loading">
+    <div class="loading-state"><span class="spinner" aria-hidden="true"></span> Fetching from the board…</div>
+  </template>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
